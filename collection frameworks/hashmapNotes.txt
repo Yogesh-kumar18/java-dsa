@@ -1,0 +1,127 @@
+A HashMap is a data structure that stores data in key-value pairs and allows fast access, insertion, and deletion of elements. It is widely used in programming because it gives average O(1) time complexity for these operations.
+
+Key Points about HashMap:
+
+Key-Value Pair Storage: Each element has a key (unique) and a value (which can be duplicated).
+
+Hashing Mechanism: Keys are passed through a hash function, which converts them into an index. That index tells where the value will be stored in memory.
+
+No Duplicate Keys: Each key must be unique. If you insert a new value with an existing key, it overwrites the old value.
+
+Fast Lookup: Instead of searching through a list, the hash function directly jumps to the location.
+
+Handling Collisions: Sometimes two keys may hash to the same index. HashMap handles this using techniques like chaining (linked list/tree at the index) or open addressing.
+
+
+🔑 Basic Operations
+
+put(K key, V value) → Inserts a key-value pair into the map. If the key already exists, it updates the value.
+
+get(Object key) → Returns the value associated with the given key, or null if the key is not found.
+
+remove(Object key) → Removes the mapping for the given key, if present.
+
+clear() → Removes all mappings (empties the map).
+
+size() → Returns the number of key-value pairs.
+
+isEmpty() → Checks if the map is empty.
+
+🔎 Searching & Checking
+
+containsKey(Object key) → Returns true if the map contains the given key.
+
+containsValue(Object value) → Returns true if the map contains the given value.
+
+getOrDefault(Object key, V defaultValue) → Returns the value if the key exists; otherwise returns the given default value.
+
+📜 Views (for Iteration)
+
+keySet() → Returns a Set of all keys.
+
+values() → Returns a Collection of all values.
+
+entrySet() → Returns a Set of key-value pairs (Map.Entry objects).
+
+⚡ Newer Java 8+ Methods
+
+putIfAbsent(K key, V value) → Inserts only if the key is not already present.
+
+forEach(BiConsumer<? super K, ? super V> action) → Iterates through all key-value pairs with a lambda.
+
+replace(K key, V value) → Replaces the value for a given key if it exists.
+
+replace(K key, V oldValue, V newValue) → Replaces value only if currently mapped to the specified old value.
+
+compute(K key, BiFunction) → Updates the value for a key using a function.
+
+computeIfAbsent(K key, Function) → Computes value if key is missing.
+
+computeIfPresent(K key, BiFunction) → Computes new value only if key is already present.
+
+merge(K key, V value, BiFunction) → Merges values for an existing key, or adds if key not present
+
+
+APPLICATION OF HashMap
+
+problems related to frequency of an item
+mapping problems
+storage  optimization
+dictionary
+phone book
+
+INTERNAL WORKING OF HashMap
+
+before understanding the internal working of hashmap lets understand frst what is collision?
+
+when multiple inputs have same output then its called collision. a non perfect hash function do this, a non perfect hash function generate the same output for multiple inputs.
+
+perfect hashfunction.----->
+
+a perfect hashfunction is the function which produces a single output for a single input, no multiple inputs can have same output, every input have a unique output.
+
+
+Hashing------>
+
+🔹 Real-Life Analogy
+
+Think of hashing like:
+
+You have a library with 10 racks.
+
+Each book title is converted into a number (via a formula).
+
+That number decides which rack the book goes to.
+
+Later, to find the book, you apply the same formula → directly know which rack to check.
+
+✅ In short:
+Hashing = converting a key into a fixed-size number (hash code) to find data faster, mainly used in hash-based data structures.
+
+
+
+Generally used HashFunctions-------->>>>>>>>
+
+1--> Division Methods
+ 
+h(k) = k mod M
+
+
+2-----> mid square method
+
+Square the key, then take the middle digits as hash value.
+Example: key = 123 → 123^2 = 15129 → middle digits 151 → index = 151 % tableSize.
+
+
+🔹 4. Folding Method
+
+Break key into equal parts, add them together, and take modulus.
+
+Example: key = 123456, break into (123 + 456 = 579), then 579 % tableSize.
+
+🔹 2. Multiplication Method
+Formula:
+
+h(key) = floor( tableSize * ( (key * A) % 1 ) )
+where 0 < A < 1 is a constant (like A = (√5 – 1)/2).
+More uniform than division method.

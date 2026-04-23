@@ -1,0 +1,93 @@
+collision --->
+
+so hen we have multiple values to store at same index , then the collision occures 
+example--->
+suppose we have an Array of nodes table of size 9, and also we have a hash function that will tell which value will be storing at which index, example------> suppose we have values like 12, 28, 24, 35, 37, 38.
+
+and hashfunction will work like key % 9.
+
+now first key is like 12%9 = 3
+28%9 = 1
+24%9 = 6
+35%9 = 8
+37%9 = 1
+38%9 = 2
+
+now when we see we have two values at same index to store 28 and 37. in that case the collision will occur .
+
+
+collision resolution technique.
+
+1st -----> chaining(open hashing)
+
+2nd -------> open addressing
+
+     3rd --------> linear probing ---> (H(k) + i) % M
+
+     4th ---------> quadratic probing------>(H(k) + i^2)%M
+
+     5th -----> double hashing.
+
+
+1st -----open shashing-->
+
+we just have to convert Array of nodes into LinkedList of Nodes, and the key values that occuring collision will be linked at same index by linkedlist.
+
+how will put work--->
+
+hash function call --> buckets[bi]--> traverse this linkedlist and see if key already exist , if yes : update the value in the node, else: Add a new Node.
+
+how will get work---->
+
+
+hash function call --> buckets[bi]--> traverse this linkedlist and see if key already exist , if yes : return the value of the node, else: Add a new Node.
+
+
+but in open hashing there is a problem of Time complexity. in worst case O(n);
+
+problem-----> as no. of entries increases , time complexity of map increases.
+
+what we want??  ----> minimize Collisions(Maintain constant time complexity)
+
+solution ---> Ist-------> Good hash function, but problem firr bhi aayegi.
+IInd -------> more buckets/capacity(usually double)
+
+
+but how will we know, when to double the capacity?
+
+these is a term comes, known as load factor--->
+
+load factor --->it measures and decides when to double the array size.
+
+default LF = 75% of capacity.
+
+so when number of elements > 75 then double the array.
+
+
+now one more term is introduces, known as threshold value.
+
+threshold value-----> acceptable no of entries before the capacity is doubled.
+
+in maths term = load factor * capacity.
+
+
+conclusion ----> when number of entries in the map crosses the threshold value then a new bucket array of  double size is created and the old entries are copied from old array of buckets to new array of buckets. 
+
+
+
+
+
+
+
+
+Constructor Summary     
+
+
+Constructors                                 Constructor	Description
+HashMap()---->	                                   Constructs an empty HashMap with the default initial capacity (16) and the default load factor (075).
+
+HashMap(int initialCapacity)------->>	               Constructs an empty HashMap with the specified initial capacity and the default load factor (0.75).
+
+HashMap(int initialCapacity, float loadFactor)-------->     Constructs an empty HashMap with the specified initial capacity and load factor.
+
+HashMap(Map<? extends K,? extends V> m)------->        Constructs a new HashMap with the same mappings as the specified Map.

@@ -1,0 +1,52 @@
+🌐 What is Open Addressing (Closed Hashing)?
+
+In Open Addressing (also called Closed Hashing), all elements are stored inside the hash table itself (unlike open hashing, where each slot points to a chain).
+
+👉 That means no separate linked lists.
+When a collision occurs, the algorithm searches within the table for another empty slot, following some probing technique.
+
+⚡ How it Works
+
+Compute hash index:  h(key)=key  mod m
+
+(where m = table size)
+
+If the slot is empty, place the key there.
+
+If the slot is occupied (collision), use a probing technique to find the next available slot.
+
+Searching and deleting also follow the same probing path.
+⚙️ Probing Techniques in Open Addressing
+
+There are different strategies to resolve collisions:
+
+Linear Probing
+
+Check next slot sequentially:
+(h(key)+i)modm, for i = 0,1,2,…
+Issue: primary clustering (long blocks of occupied cells form).
+
+Quadratic Probing
+
+Jumps increase quadratically:
+(h(key)+i^2)modm
+
+Reduces clustering but may miss some empty slots (secondary clustering).
+
+Double Hashing
+
+Use a second hash function to determine step size:
+
+(ℎ1(𝑘𝑒𝑦)+𝑖⋅ℎ2(𝑘𝑒𝑦))mod 𝑚
+(h1(key)+i⋅h2(key))mod m
+
+Avoids clustering, considered the best probing method.
+📊 Load Factor in Open Addressing
+𝛼 = 𝑛/𝑚
+n = number of elements
+m = table size
+
+Constraint: In open addressing, 
+𝛼≤1α≤1 (since all elements are inside the table).
+→ If table gets too full, performance degrades sharply.
+→ Usually, rehashing (increasing table size) is done when α exceeds ~0.7.
